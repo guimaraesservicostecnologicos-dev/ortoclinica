@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { TEAM, type TeamMember } from '../../data/team'
 import { Reveal } from '../ui/Reveal'
+import { imageSettle, imageUnveil, staggerItem, staggerItemUp } from '../../lib/motion'
 import { cn } from '../../lib/utils'
 
 /** Branded stand-in until the real portraits arrive. */
@@ -95,40 +96,52 @@ export function Team() {
           </p>
         </Reveal>
 
-        {/* One Reveal around the whole track: per-card reveals would leave the
-            off-screen cards stuck at their initial transform, which overflows
-            the scroller vertically */}
-        <Reveal delay={0.1}>
-          <div
-            ref={trackRef}
-            onScroll={syncArrows}
-            className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-hidden scroll-smooth md:mt-16"
-          >
+        {/* The whole track triggers at once and staggers its cards: per-card
+            viewport triggers would leave off-screen cards stuck hidden */}
+        <motion.div
+          ref={trackRef}
+          onScroll={syncArrows}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-80px' }}
+          variants={{ visible: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } } }}
+          className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-hidden scroll-smooth md:mt-16"
+        >
           {TEAM.map((member) => (
-            <article key={member.name} className="w-[72%] shrink-0 snap-start sm:w-[42%] lg:w-[30%]">
-              <button
+            <motion.article
+              key={member.name}
+              variants={staggerItem}
+              className="w-[72%] shrink-0 snap-start sm:w-[42%] lg:w-[30%]"
+            >
+              <motion.button
                 type="button"
                 onClick={() => setSelected(member)}
                 aria-label={`Ver detalhes de ${member.name}`}
+                variants={imageUnveil}
+                whileTap={{ scale: 0.97 }}
                 className="group relative block aspect-[3/4] w-full cursor-pointer overflow-hidden rounded-2xl ring-1 ring-white/10 transition-shadow duration-300 hover:ring-white/25"
               >
-                <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.04]">
-                  <Portrait member={member} />
-                </div>
+                <motion.div variants={imageSettle} className="h-full w-full">
+                  <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.05]">
+                    <Portrait member={member} />
+                  </div>
+                </motion.div>
 
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary-darker/90 via-primary-darker/25 to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary-darker/90 via-primary-darker/25 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
 
-                <div className="absolute inset-x-0 bottom-0 p-5 text-left">
+                <div className="absolute inset-x-0 bottom-0 p-5 text-left transition-transform duration-500 ease-out group-hover:-translate-y-1">
                   <h3 className="font-sans text-lg leading-tight font-medium text-white">
                     {member.name}
                   </h3>
                   <p className="mt-1 text-sm text-white/70">{member.role}</p>
+                  <p className="mt-2 text-xs font-medium tracking-wide text-accent-light opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    Ver formação →
+                  </p>
                 </div>
-              </button>
-            </article>
+              </motion.button>
+            </motion.article>
           ))}
-          </div>
-        </Reveal>
+        </motion.div>
       </div>
 
       <div className="mt-8 flex justify-center gap-3">
@@ -143,10 +156,10 @@ export function Team() {
             onClick={() => scrollByCard(dir)}
             disabled={disabled}
             className={cn(
-              'flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors duration-200',
+              'flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-[color,background-color,border-color,transform] duration-200',
               disabled
                 ? 'cursor-default border-white/10 text-white/25'
-                : 'cursor-pointer hover:border-white/50 hover:bg-white/10',
+                : 'cursor-pointer hover:border-white/50 hover:bg-white/10 active:scale-90',
             )}
           >
             <Icon size={20} />
@@ -172,39 +185,55 @@ export function Team() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="medico-nome"
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              initial={{ opacity: 0, scale: 0.94, y: 24 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: 8 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
+              exit={{ opacity: 0, scale: 0.97, y: 12, transition: { duration: 0.18 } }}
+              transition={{ type: 'spring', stiffness: 320, damping: 30 }}
               className="relative grid max-h-full w-full max-w-3xl overflow-y-auto rounded-2xl bg-white md:grid-cols-[minmax(0,42%)_1fr]"
             >
               <div className="aspect-[3/4] w-full md:aspect-auto md:h-full">
                 <Portrait member={selected} />
               </div>
 
-              <div className="p-7 md:p-9">
-                <h3
+              <motion.div
+                className="p-7 md:p-9"
+                initial="hidden"
+                animate="visible"
+                variants={{ visible: { transition: { staggerChildren: 0.06, delayChildren: 0.12 } } }}
+              >
+                <motion.h3
                   id="medico-nome"
+                  variants={staggerItemUp}
                   className="font-sans text-2xl leading-tight font-medium tracking-tight text-ink"
                 >
                   {selected.name}
-                </h3>
+                </motion.h3>
 
-                <p className="mt-2 text-sm font-medium text-primary">{selected.role}</p>
+                <motion.p variants={staggerItemUp} className="mt-2 text-sm font-medium text-primary">
+                  {selected.role}
+                </motion.p>
 
-                <p className="mt-4 text-xs tracking-wide text-body/70 uppercase">
+                <motion.p variants={staggerItemUp} className="mt-4 text-xs tracking-wide text-body/70 uppercase">
                   {selected.crm} · {selected.rqe}
-                </p>
+                </motion.p>
 
-                <p className="mt-5 text-sm leading-relaxed text-body">{selected.bio}</p>
-              </div>
+                <motion.span
+                  aria-hidden
+                  variants={{ hidden: { scaleX: 0 }, visible: { scaleX: 1, transition: { duration: 0.6 } } }}
+                  className="mt-5 block h-px w-12 origin-left bg-accent"
+                />
+
+                <motion.p variants={staggerItemUp} className="mt-5 text-sm leading-relaxed text-body">
+                  {selected.bio}
+                </motion.p>
+              </motion.div>
 
               <button
                 ref={closeRef}
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Fechar"
-                className="absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/90 text-ink transition-colors hover:bg-white"
+                className="absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/90 text-ink transition-[background-color,transform] duration-200 hover:rotate-90 hover:bg-white active:scale-90"
               >
                 <X size={20} />
               </button>

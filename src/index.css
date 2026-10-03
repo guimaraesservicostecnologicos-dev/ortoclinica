@@ -43,6 +43,21 @@
      width lands on an identical frame and the loop reads as seamless. */
   --animate-marquee: marquee 70s linear infinite;
 
+  /* Soft halo behind the floating WhatsApp button — slow and sparse so it
+     draws the eye without nagging */
+  --animate-halo: halo 3.2s ease-out infinite;
+
+  @keyframes halo {
+    0% {
+      transform: scale(1);
+      opacity: 0.45;
+    }
+    70%, 100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
   @keyframes marquee {
     from {
       transform: translateX(0);
@@ -86,6 +101,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* The header is sticky, so in-page anchors land just below it */
+    scroll-padding-top: var(--header-h);
   }
 
   body {

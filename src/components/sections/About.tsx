@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Reveal } from '../ui/Reveal'
+import { imageSettle, imageUnveil, staggerItem } from '../../lib/motion'
 import { cn } from '../../lib/utils'
 import ambulatorio from '../../assets/about/ambulatorio.webp'
 import urgencia from '../../assets/about/urgencia.webp'
@@ -75,50 +77,61 @@ export function About() {
         </h2>
       </Reveal>
 
-      {/* One Reveal around the whole track: per-card reveals would leave the
-          off-screen cards stuck at their initial transform, which overflows
-          the scroller vertically */}
-      <Reveal delay={0.12}>
-        <div
-          ref={trackRef}
-          onScroll={syncArrows}
-          className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-hidden scroll-smooth md:mt-16"
-        >
-          {BLOCKS.map((block) => (
-            <article
-              key={block.label}
-              className="group w-[80%] shrink-0 snap-start sm:w-[46%] md:w-[calc((100%-3rem)/3)]"
+      {/* The whole track triggers at once and staggers its cards: per-card
+          viewport triggers would leave off-screen cards stuck hidden */}
+      <motion.div
+        ref={trackRef}
+        onScroll={syncArrows}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-80px' }}
+        variants={{ visible: { transition: { staggerChildren: 0.14, delayChildren: 0.1 } } }}
+        className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-hidden scroll-smooth md:mt-16"
+      >
+        {BLOCKS.map((block) => (
+          <motion.article
+            key={block.label}
+            variants={staggerItem}
+            className="group w-[80%] shrink-0 snap-start sm:w-[46%] md:w-[calc((100%-3rem)/3)]"
+          >
+            <motion.div
+              variants={imageUnveil}
+              className="relative aspect-[4/5] overflow-hidden rounded-2xl"
             >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
+              <motion.div variants={imageSettle} className="h-full w-full">
                 <img
                   src={block.image}
                   alt={block.alt}
-                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                 />
-                <div className="pointer-events-none absolute top-4 right-4 flex flex-wrap justify-end gap-2">
-                  {block.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-black/35 px-3 py-1 text-xs font-medium text-white backdrop-blur-md"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+              </motion.div>
+              <div className="pointer-events-none absolute top-4 right-4 flex flex-wrap justify-end gap-2">
+                {block.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-black/35 px-3 py-1 text-xs font-medium text-white backdrop-blur-md"
+                  >
+                    {tag}
+                  </span>
+                ))}
                 </div>
 
                 {/* Frosted band carries the label over the photo */}
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-black/35 px-5 py-4 backdrop-blur-md">
-                  <h3 className="font-sans text-lg font-normal tracking-tight text-white">
+                  <h3 className="flex items-center justify-between font-sans text-lg font-normal tracking-tight text-white">
                     {block.label}
+                    <span
+                      aria-hidden
+                      className="h-px w-0 bg-white/70 transition-[width] duration-500 ease-out group-hover:w-10"
+                    />
                   </h3>
                 </div>
-              </div>
+              </motion.div>
 
               <p className="mt-5 text-sm leading-relaxed text-body">{block.text}</p>
-            </article>
+            </motion.article>
           ))}
-        </div>
-      </Reveal>
+      </motion.div>
 
       <div className="mt-8 flex justify-center gap-3">
         {[
@@ -132,10 +145,10 @@ export function About() {
             onClick={() => scrollByCard(dir)}
             disabled={disabled}
             className={cn(
-              'flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 text-ink transition-colors duration-200',
+              'flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 text-ink transition-[color,background-color,border-color,transform] duration-200',
               disabled
                 ? 'cursor-default text-ink/25'
-                : 'cursor-pointer hover:border-ink/40 hover:bg-ink/5',
+                : 'cursor-pointer hover:border-ink/40 hover:bg-ink/5 active:scale-90',
             )}
           >
             <Icon size={20} />

@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import { CLINIC } from '../../data/nav'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
@@ -17,13 +18,14 @@ export function ContactSection() {
           <div className="mt-7">
             <Button href={CLINIC.whatsappHref} external>
               Entre em contato conosco
+              <ArrowRight size={16} className="transition-transform duration-200 group-hover/btn:translate-x-1" />
             </Button>
           </div>
         </Reveal>
       </div>
 
       <Reveal delay={0.1}>
-        <div className="overflow-hidden rounded-2xl border border-black/5 shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-black/5 shadow-sm transition-shadow duration-500 hover:shadow-xl hover:shadow-primary/10">
           <iframe
             title="Localização da Ortoclínica"
             src={CLINIC.mapsEmbedSrc}
