@@ -2,9 +2,10 @@ import { CONVENIOS } from '../../data/convenios'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 
-// Repeated so the track stays wider than any viewport — with only a couple of
-// logos a single pass would leave a visible gap mid-scroll.
-const LANE = Array.from({ length: 6 }, () => CONVENIOS).flat()
+// Repeated so the track stays wider than any viewport — a single pass would
+// leave a visible gap mid-scroll. Aim for ~12 logos per lane: the marquee
+// duration is fixed, so a longer lane would also scroll faster.
+const LANE = Array.from({ length: Math.max(1, Math.ceil(12 / CONVENIOS.length)) }, () => CONVENIOS).flat()
 
 export function Convenios() {
   return (
