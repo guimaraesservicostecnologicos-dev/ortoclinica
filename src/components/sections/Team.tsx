@@ -75,7 +75,7 @@ export function Team() {
   }
 
   return (
-    <section id="equipe" className="bg-primary-dark py-20 md:py-28">
+    <section id="equipe" className="scroll-mt-[-2rem] bg-primary-dark py-14 md:py-16">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <Reveal>
           <p className="text-center text-xs font-semibold tracking-[0.2em] text-accent-steel uppercase">
@@ -105,7 +105,7 @@ export function Team() {
           whileInView="visible"
           viewport={{ once: true, margin: '-80px' }}
           variants={{ visible: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } } }}
-          className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-hidden scroll-smooth md:mt-16"
+          className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-hidden scroll-smooth md:mt-10"
         >
           {TEAM.map((member) => (
             <motion.article
@@ -119,7 +119,7 @@ export function Team() {
                 aria-label={`Ver detalhes de ${member.name}`}
                 variants={imageUnveil}
                 whileTap={{ scale: 0.97 }}
-                className="group relative block aspect-[3/4] w-full cursor-pointer overflow-hidden rounded-2xl ring-1 ring-white/10 transition-shadow duration-300 hover:ring-white/25"
+                className="group relative block aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-2xl ring-1 ring-white/10 transition-shadow duration-300 hover:ring-white/25"
               >
                 <motion.div variants={imageSettle} className="h-full w-full">
                   <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.05]">
@@ -144,7 +144,7 @@ export function Team() {
         </motion.div>
       </div>
 
-      <div className="mt-8 flex justify-center gap-3">
+      <div className="mt-6 flex justify-center gap-3">
         {[
           { dir: -1 as const, Icon: ChevronLeft, label: 'Ver especialistas anteriores', disabled: atStart },
           { dir: 1 as const, Icon: ChevronRight, label: 'Ver próximos especialistas', disabled: atEnd },

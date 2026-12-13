@@ -64,7 +64,7 @@ export function About() {
   const hasOverflow = !(atStart && atEnd)
 
   return (
-    <section id="sobre" className="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-28">
+    <section id="sobre" className="mx-auto max-w-6xl scroll-mt-[-2rem] px-6 py-14 md:px-10 md:py-16">
       <Reveal>
         <p className="text-xs font-semibold tracking-[0.2em] text-primary uppercase">
           A Ortoclínica
@@ -86,7 +86,7 @@ export function About() {
         whileInView="visible"
         viewport={{ once: true, margin: '-80px' }}
         variants={{ visible: { transition: { staggerChildren: 0.14, delayChildren: 0.1 } } }}
-        className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-hidden scroll-smooth md:mt-16"
+        className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-hidden scroll-smooth md:mt-10"
       >
         {BLOCKS.map((block) => (
           <motion.article
@@ -96,7 +96,7 @@ export function About() {
           >
             <motion.div
               variants={imageUnveil}
-              className="relative aspect-[4/5] overflow-hidden rounded-2xl"
+              className="relative aspect-square overflow-hidden rounded-2xl"
             >
               <motion.div variants={imageSettle} className="h-full w-full">
                 <img
@@ -133,7 +133,7 @@ export function About() {
           ))}
       </motion.div>
 
-      <div className="mt-8 flex justify-center gap-3">
+      <div className="mt-6 flex justify-center gap-3">
         {[
           { dir: -1 as const, Icon: ChevronLeft, label: 'Ver serviços anteriores', disabled: atStart },
           { dir: 1 as const, Icon: ChevronRight, label: 'Ver próximos serviços', disabled: atEnd },
