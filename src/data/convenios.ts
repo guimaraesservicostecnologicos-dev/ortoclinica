@@ -1,5 +1,5 @@
 import amil from '../assets/convenios/amil.png'
-import asfal from '../assets/convenios/asfal.png'
+import asfal from '../assets/convenios/asfal.PNG'
 import assefaz from '../assets/convenios/ASSEFAZ.png'
 import bradesco from '../assets/convenios/bradesco.png'
 import camed from '../assets/convenios/CAMED.jpeg'
