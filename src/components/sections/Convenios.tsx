@@ -14,7 +14,7 @@ export function Convenios() {
         eyebrow="Convênios"
         title="Atendemos os principais"
         emphasis="planos de saúde"
-        description="Não encontrou o seu plano? Fale com a gente — também atendemos consultas particulares."
+        description="Não encontrou o seu plano? Fale com a gente, também atendemos consultas particulares."
         align="center"
         className="mx-auto max-w-2xl px-6 md:px-10"
       />
