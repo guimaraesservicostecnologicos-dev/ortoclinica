@@ -84,7 +84,7 @@ export function Footer() {
         Responsável técnico: Dr. Sergio Marinho de Gusmão Canuto — CRM-AL 3223 - RQE 934 | Direção clínica: Ortoclínica
       </div>
       <div className="bg-black/15 px-6 py-3 text-center text-[11px] text-white/40 md:px-10">
-        © {new Date().getFullYear()} {CLINIC.name}. Todos os direitos reservados. CNPJ 00.000.000/0001-00
+        © {new Date().getFullYear()} {CLINIC.name}. Todos os direitos reservados. CNPJ 69.973.477/0001-50
       </div>
     </footer>
   )
