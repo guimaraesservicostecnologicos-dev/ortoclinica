@@ -214,7 +214,7 @@ export function Team() {
                 </motion.p>
 
                 <motion.p variants={staggerItemUp} className="mt-4 text-xs tracking-wide text-body/70 uppercase">
-                  {selected.crm} · {selected.rqe}
+                  {selected.rqe ? `${selected.crm} · ${selected.rqe}` : selected.crm}
                 </motion.p>
 
                 <motion.span
