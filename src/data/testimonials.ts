@@ -1,39 +1,39 @@
 // Depoimentos de exemplo — substituir por avaliações reais (ex.: integração com Google Reviews).
 export const TESTIMONIALS = [
   {
-    name: 'Marcos Vinícius T.',
+    name: 'Carlos Eduardo M.',
+    initial: 'C',
+    rating: 5,
+    date: 'Novembro de 2026',
+    context: 'Urgência ortopédica',
+    quote:
+      'Torci o tornozelo jogando bola no sábado à tarde e fui direto pra urgência. Fiz o raio-X na hora, não enfrentei aquela espera interminável de pronto-socorro e saí já com a bota e a receita certinha.',
+  },
+  {
+    name: 'Mariana Cavalcante',
     initial: 'M',
     rating: 5,
-    date: 'Agosto de 2026',
-    context: 'Cirurgia de joelho',
+    date: 'Outubro de 2026',
+    context: 'Consulta de coluna',
     quote:
-      'Fui muito bem acompanhado desde a primeira consulta até a recuperação total. A equipe explica cada etapa com clareza e paciência.',
+      'Levei minha mãe que estava travada da lombar há semanas. O médico olhou os exames com calma, explicou sem pressa o que estava causando a dor e indicou fisioterapia antes de pensar em qualquer procedimento.',
   },
   {
-    name: 'Helena Castro',
-    initial: 'H',
-    rating: 5,
-    date: 'Julho de 2026',
-    context: 'Tratamento de coluna',
-    quote:
-      'Depois de anos convivendo com dor, encontrei um diagnóstico preciso e um plano de tratamento que realmente funcionou.',
-  },
-  {
-    name: 'Rogério Almeida',
+    name: 'Rafael Tenório',
     initial: 'R',
     rating: 5,
-    date: 'Junho de 2026',
-    context: 'Medicina esportiva',
+    date: 'Setembro de 2026',
+    context: 'Cirurgia de joelho',
     quote:
-      'Voltei a correr com segurança depois da reabilitação. Atendimento atencioso e estrutura completa.',
+      'Operei o ligamento cruzado e o acompanhamento no pós-operatório fez toda a diferença. Hoje já voltei a treinar tranquilo. Só tenho a agradecer à equipe da recepção até o centro cirúrgico.',
   },
   {
-    name: 'Patrícia Nunes',
-    initial: 'P',
+    name: 'Lúcia Helena S.',
+    initial: 'L',
     rating: 5,
-    date: 'Maio de 2026',
-    context: 'Cirurgia de quadril',
+    date: 'Agosto de 2026',
+    context: 'Atendimento ambulatorial',
     quote:
-      'Profissionais extremamente competentes. Me senti segura em cada etapa do tratamento.',
+      'Fui atendida pelo convênio e gostei muito da organização. Horário bem próximo do marcado, clínica limpa e o ortopedista tirou todas as minhas dúvidas sem ficar olhando pro relógio.',
   },
 ] as const
